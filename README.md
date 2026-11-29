@@ -253,5 +253,3 @@ For CI, set `FALSEGREEN_WORKBENCH_URL` and `FALSEGREEN_REVIEWER_PASSWORD` in the
 | Exposure trace is unavailable | Confirm the replay manifest and reconciled cohort file are configured. Refresh the experiment result and reconcile the existing replay against the new timestamp. |
 | Change was acknowledged and readback is incomplete | Use **Recheck flag and checkout**. Check the app's dry-run URL and token if the result remains unavailable. |
 | Checkout recovered and rollout is held | Open **Decision evidence** for the outstanding experiment, cohort, or application blocker. |
-
-[Demo script and Q&A](docs/demo-script.md) · [Track 02 research](research.md) · [110-README review and sources](docs/readme-review.md)
