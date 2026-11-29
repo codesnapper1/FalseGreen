@@ -1,0 +1,6 @@
+{
+  "name": "falsegreen-film",
+  "private": true,
+  "scripts": {"prepare:frames":"node frames.cjs", "studio": "remotion studio src/index.jsx", "prerender":"npm run prepare:frames", "render": "remotion render src/index.jsx"},
+  "dependencies": {"remotion": "4.0.534", "@remotion/cli": "4.0.534", "react": "19.2.0", "react-dom": "19.2.0", "playwright": "1.56.1"}
+}

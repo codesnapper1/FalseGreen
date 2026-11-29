@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+.work/
+public/*.mp4
+!public/workbench.mp4
+public/*.wav
+public/*.mp3
+public/*.webm
+public/filmframes/

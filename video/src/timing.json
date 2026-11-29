@@ -1,0 +1,252 @@
+{
+  "scenes": [
+    {
+      "id": "signal",
+      "title": "The Green Lie",
+      "start": 0
+    },
+    {
+      "id": "audit",
+      "title": "Follow the failing request",
+      "start": 470
+    },
+    {
+      "id": "proposal",
+      "title": "One scoped proposal",
+      "start": 1017
+    },
+    {
+      "id": "approval",
+      "title": "The operator approves",
+      "start": 1418
+    },
+    {
+      "id": "receipt",
+      "title": "Read back both paths",
+      "start": 1850
+    },
+    {
+      "id": "evidence",
+      "title": "Inside the recorded experiment",
+      "start": 2292
+    },
+    {
+      "id": "gate",
+      "title": "Why the rollout stays held",
+      "start": 2805
+    },
+    {
+      "id": "end",
+      "title": "FalseGreen",
+      "start": 3231
+    }
+  ],
+  "captions": [
+    {
+      "text": "The dashboard turns green.",
+      "from": 0.54,
+      "to": 1.905
+    },
+    {
+      "text": "Express checkout looks like a winner.",
+      "from": 2.683,
+      "to": 4.465
+    },
+    {
+      "text": "Now follow two customers through the same release.",
+      "from": 5.255,
+      "to": 7.612
+    },
+    {
+      "text": "Pro reaches the thank you page.",
+      "from": 8.402,
+      "to": 9.913
+    },
+    {
+      "text": "Enterprise hits a wall.",
+      "from": 10.714,
+      "to": 12.045
+    },
+    {
+      "text": "A green average just hid a broken checkout.",
+      "from": 12.834,
+      "to": 14.876
+    },
+    {
+      "text": "FalseGreen reads flag assignments from Flagsmith",
+      "from": 15.654,
+      "to": 17.82
+    },
+    {
+      "text": "and tests what each customer actually gets.",
+      "from": 17.842,
+      "to": 19.884
+    },
+    {
+      "text": "Watch the sandbox workbench run both checkouts.",
+      "from": 20.673,
+      "to": 23.188
+    },
+    {
+      "text": "Express drops the VAT identifier and purchase",
+      "from": 23.967,
+      "to": 26.301
+    },
+    {
+      "text": "order that Enterprise needs.",
+      "from": 26.324,
+      "to": 27.644
+    },
+    {
+      "text": "Pro checks out successfully.",
+      "from": 28.444,
+      "to": 29.888
+    },
+    {
+      "text": "The same release produced two very different outcomes.",
+      "from": 30.678,
+      "to": 33.114
+    },
+    {
+      "text": "The agent can read the audit and ask the gate for its reasons.",
+      "from": 33.903,
+      "to": 36.734
+    },
+    {
+      "text": "It has no approval tool.",
+      "from": 37.535,
+      "to": 38.922
+    },
+    {
+      "text": "The proposal changes one containment flag",
+      "from": 39.712,
+      "to": 41.787
+    },
+    {
+      "text": "so Enterprise takes Standard checkout.",
+      "from": 41.81,
+      "to": 43.558
+    },
+    {
+      "text": "Everyone else keeps the route they already had.",
+      "from": 44.336,
+      "to": 46.457
+    },
+    {
+      "text": "Here the operator reviews that exact proposal and approves it.",
+      "from": 47.258,
+      "to": 50.269
+    },
+    {
+      "text": "In connected mode, approval requires an operator token.",
+      "from": 51.059,
+      "to": 54.093
+    },
+    {
+      "text": "The Flagsmith command line publishes the change.",
+      "from": 54.882,
+      "to": 57.206
+    },
+    {
+      "text": "The workbench then checks what the application actually serves.",
+      "from": 57.984,
+      "to": 60.871
+    },
+    {
+      "text": "Follow the same customers again.",
+      "from": 61.672,
+      "to": 63.409
+    },
+    {
+      "text": "Enterprise now reaches Standard with its",
+      "from": 64.21,
+      "to": 66.014
+    },
+    {
+      "text": "required fields and the checkout succeeds.",
+      "from": 66.037,
+      "to": 67.988
+    },
+    {
+      "text": "Pro still gets Express and completes checkout.",
+      "from": 68.778,
+      "to": 71.011
+    },
+    {
+      "text": "The receipt puts each result beside its baseline",
+      "from": 71.801,
+      "to": 73.932
+    },
+    {
+      "text": "so you can see exactly what changed.",
+      "from": 73.955,
+      "to": 75.624
+    },
+    {
+      "text": "Look at the saved connected replay.",
+      "from": 76.414,
+      "to": 78.207
+    },
+    {
+      "text": "It assigned 178 identities to Express.",
+      "from": 79.008,
+      "to": 81.85
+    },
+    {
+      "text": "The replay deliberately omitted 105 exposure events and queued 73.",
+      "from": 82.64,
+      "to": 86.926
+    },
+    {
+      "text": "Flagsmith recorded 73 Express exposures against 172 Control exposures.",
+      "from": 87.726,
+      "to": 92.712
+    },
+    {
+      "text": "That split misses the planned even allocation.",
+      "from": 93.512,
+      "to": 95.757
+    },
+    {
+      "text": "Changing checkout repaired the tested path.",
+      "from": 96.547,
+      "to": 98.611
+    },
+    {
+      "text": "It could never restore the missing observations.",
+      "from": 99.411,
+      "to": 101.69
+    },
+    {
+      "text": "The deterministic gate keeps the full rollout",
+      "from": 102.468,
+      "to": 104.521
+    },
+    {
+      "text": "on hold while the team investigates the experiment.",
+      "from": 104.543,
+      "to": 106.923
+    },
+    {
+      "text": "Two working checkouts.",
+      "from": 107.713,
+      "to": 108.908
+    },
+    {
+      "text": "One experiment you still cannot trust.",
+      "from": 109.709,
+      "to": 111.728
+    },
+    {
+      "text": "Approval isn't proof.",
+      "from": 112.529,
+      "to": 113.826
+    },
+    {
+      "text": "Readback is.",
+      "from": 114.615,
+      "to": 115.45
+    }
+  ],
+  "duration": 3540
+}
