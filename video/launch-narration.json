@@ -1,0 +1,9 @@
+[
+  ["hook", "One experiment, two outcomes", "Green dashboard. Broken checkout. Same release. Pro pays. Enterprise can't."],
+  ["audit", "Run the audit", "FalseGreen reads Flagsmith assignments and tests the checkout each customer actually gets."],
+  ["proposal", "Flag change proposal", "The agent finds the failure. One change goes to review."],
+  ["approval", "Human approval", "A human approves. In connected mode, the Flagsmith command line flips one flag."],
+  ["receipt", "Read both paths back", "Now both pass. Enterprise takes Standard. Pro stays on Express. Ready to ship?"],
+  ["gate", "Hold the rollout", "Still held. The saved replay recorded seventy three Express against one hundred seventy two Control. The checkout recovered. The experiment didn't."],
+  ["end", "FalseGreen", "Approval isn't proof. Readback is."]
+]

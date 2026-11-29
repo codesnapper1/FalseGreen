@@ -1,0 +1,9 @@
+[
+  ["hook", "The Green Lie", "Ninety-six percent passing. Ten percent lift. Looks like a winner. Until you check Enterprise. One-click checkout drops their tax ID and purchase order."],
+  ["brand", "FalseGreen", "FalseGreen verifies what a flag change actually ships."],
+  ["audit", "Audit every cohort", "It pairs Flagsmith reads with live checkout probes, exposing failures hidden inside the average."],
+  ["contain", "Scoped human approval", "Your coding agent reads the audit over MCP, while a human approves one scoped Flagsmith fix."],
+  ["verify", "Verified readback", "FalseGreen reads back both buyers. Enterprise recovers to two hundred. Pro keeps one-click."],
+  ["gate", "Deterministic rollout gate", "Ready to ship? Hold. Seventy-three Express against one seventy-two Control. A working checkout still won't clear a broken experiment."],
+  ["end", "Verify before you ship", "FalseGreen. Know what customers get, before everyone gets it."]
+]

@@ -1,0 +1,8 @@
+[
+  ["hook", "Two buyers at the same checkout", "Same checkout. One buyer pays. One can't. Would you ship it? Express is the new one-click checkout. It skips the tax ID and purchase order that Enterprise needs."],
+  ["audit", "Find the flag behind the failure", "FalseGreen traces that failure to a Flagsmith flag and gives your team one change to review."],
+  ["approval", "Approve the scoped change", "You approve. Enterprise gets checkout with those fields. Pro keeps one-click."],
+  ["receipt", "Verify both buyers", "Same two buyers. Now both orders go through."],
+  ["gate", "Hold the rollout", "Ready to roll out? Hold. Flagsmith recorded an uneven split. A working checkout doesn't fix the experiment."],
+  ["end", "FalseGreen", "Know what customers get. Before everyone gets it."]
+]

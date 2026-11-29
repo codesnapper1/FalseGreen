@@ -3,6 +3,9 @@ import {AbsoluteFill, Audio, Composition, Sequence, registerRoot, staticFile, us
 import timing from './timing.json';
 import {Backdrop, Intro, Mark, Proposal, green, ink, mono} from './Art';
 import {Approval, Audit, End, Evidence, Gate, Receipt} from './Scenes';
+import {Launch} from './Launch';
+import launchTiming from './launch-timing.json';
+import {Sales, salesDuration} from './Sales';
 
 const cuts=[Intro,Audit,Proposal,Approval,Receipt,Evidence,Gate,End];
 const sections=['THE GREEN LIE','CHECKOUT AUDIT','CHANGE PROPOSAL','OPERATOR REVIEW','VERIFIED RECEIPT','EXPOSURE EVIDENCE','ROLLOUT GATE','FALSEGREEN'];
@@ -26,5 +29,11 @@ function Film(){
     <Audio src={staticFile('mix.m4a')}/>
   </AbsoluteFill>;
 }
-function Root(){return <Composition id="TheGreenLie" component={Film} durationInFrames={timing.duration} fps={30} width={1920} height={1080}/>}
+function Root(){
+  return <>
+    <Composition id="TheGreenLie" component={Film} durationInFrames={timing.duration} fps={30} width={1920} height={1080}/>
+    <Composition id="FalseGreenLaunch" component={Launch} durationInFrames={launchTiming.duration} fps={30} width={1920} height={1080}/>
+    <Composition id="FalseGreenWouldYouShip" component={Sales} durationInFrames={salesDuration} fps={30} width={1920} height={1080}/>
+  </>;
+}
 registerRoot(Root);

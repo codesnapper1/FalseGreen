@@ -1,0 +1,147 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "One experiment, two outcomes",
+      "start": 0
+    },
+    {
+      "id": "audit",
+      "title": "Run the audit",
+      "start": 238
+    },
+    {
+      "id": "proposal",
+      "title": "Flag change proposal",
+      "start": 367
+    },
+    {
+      "id": "approval",
+      "title": "Human approval",
+      "start": 488
+    },
+    {
+      "id": "receipt",
+      "title": "Read both paths back",
+      "start": 642
+    },
+    {
+      "id": "gate",
+      "title": "Hold the rollout",
+      "start": 850
+    },
+    {
+      "id": "end",
+      "title": "FalseGreen",
+      "start": 1130
+    }
+  ],
+  "captions": [
+    {
+      "text": "Green dashboard.",
+      "from": 0.35,
+      "to": 1.199
+    },
+    {
+      "text": "Broken checkout.",
+      "from": 1.899,
+      "to": 2.768
+    },
+    {
+      "text": "Same release.",
+      "from": 3.458,
+      "to": 4.237
+    },
+    {
+      "text": "Pro pays.",
+      "from": 4.927,
+      "to": 5.606
+    },
+    {
+      "text": "Enterprise can't.",
+      "from": 6.315,
+      "to": 7.245
+    },
+    {
+      "text": "FalseGreen reads Flagsmith assignments and",
+      "from": 7.934,
+      "to": 9.583
+    },
+    {
+      "text": "tests the checkout each customer actually gets.",
+      "from": 9.603,
+      "to": 11.532
+    },
+    {
+      "text": "The agent finds the failure.",
+      "from": 12.241,
+      "to": 13.61
+    },
+    {
+      "text": "One change goes to review.",
+      "from": 14.299,
+      "to": 15.579
+    },
+    {
+      "text": "A human approves.",
+      "from": 16.278,
+      "to": 17.247
+    },
+    {
+      "text": "In connected mode, the Flagsmith command line flips one flag.",
+      "from": 17.957,
+      "to": 20.715
+    },
+    {
+      "text": "Now both pass.",
+      "from": 21.414,
+      "to": 22.393
+    },
+    {
+      "text": "Enterprise takes Standard.",
+      "from": 23.083,
+      "to": 24.342
+    },
+    {
+      "text": "Pro stays on Express.",
+      "from": 25.041,
+      "to": 26.191
+    },
+    {
+      "text": "Ready to ship?",
+      "from": 26.89,
+      "to": 27.639
+    },
+    {
+      "text": "Still held.",
+      "from": 28.339,
+      "to": 29.098
+    },
+    {
+      "text": "The saved replay recorded 73 Express against 172 Control.",
+      "from": 29.788,
+      "to": 33.465
+    },
+    {
+      "text": "The checkout recovered.",
+      "from": 34.165,
+      "to": 35.154
+    },
+    {
+      "text": "The experiment didn't.",
+      "from": 35.853,
+      "to": 36.992
+    },
+    {
+      "text": "Approval isn't proof.",
+      "from": 37.682,
+      "to": 38.831
+    },
+    {
+      "text": "Readback is.",
+      "from": 39.531,
+      "to": 40.27
+    }
+  ],
+  "duration": 1290
+}

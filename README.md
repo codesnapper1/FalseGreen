@@ -12,7 +12,9 @@
 - In the connected demo, Enterprise went from HTTP 422 to 200 and Pro stayed at 200.
 - The deterministic gate still held rollout because the recorded exposure split failed the allocation check.
 
-**Demo video** · `<add-public-demo-video-url>` · [Two-minute walkthrough](docs/demo-script.md)
+**Demo video** · [Would You Ship It?](video/would-you-ship-v3.mp4) · [Full walkthrough](video/demo.mp4)
+
+**Deterministic gate eval · 8/8 correct.** Run `npm run eval:gate` to reproduce one `PASS`, five `BLOCK`, and two `UNKNOWN` verdicts on seeded sandbox scenarios. A sandbox `PASS` cannot clear a connected rollout. [Scenario code](scripts/eval-gate.ts)
 
 [Run the demo](#run-the-demo) · [Flagsmith integration](#how-flagsmith-is-used) · [Developer benchmark](#developer-benchmark) · [Connect Flagsmith](#connect-flagsmith)
 

@@ -1,0 +1,83 @@
+1
+00:00:00,350 --> 00:00:01,199
+Green dashboard.
+
+2
+00:00:01,899 --> 00:00:02,768
+Broken checkout.
+
+3
+00:00:03,458 --> 00:00:04,237
+Same release.
+
+4
+00:00:04,927 --> 00:00:05,606
+Pro pays.
+
+5
+00:00:06,315 --> 00:00:07,245
+Enterprise can't.
+
+6
+00:00:07,934 --> 00:00:09,583
+FalseGreen reads Flagsmith assignments and
+
+7
+00:00:09,603 --> 00:00:11,532
+tests the checkout each customer actually gets.
+
+8
+00:00:12,241 --> 00:00:13,610
+The agent finds the failure.
+
+9
+00:00:14,299 --> 00:00:15,579
+One change goes to review.
+
+10
+00:00:16,278 --> 00:00:17,247
+A human approves.
+
+11
+00:00:17,957 --> 00:00:20,715
+In connected mode, the Flagsmith command line flips one flag.
+
+12
+00:00:21,414 --> 00:00:22,393
+Now both pass.
+
+13
+00:00:23,083 --> 00:00:24,342
+Enterprise takes Standard.
+
+14
+00:00:25,041 --> 00:00:26,191
+Pro stays on Express.
+
+15
+00:00:26,890 --> 00:00:27,639
+Ready to ship?
+
+16
+00:00:28,339 --> 00:00:29,098
+Still held.
+
+17
+00:00:29,788 --> 00:00:33,465
+The saved replay recorded 73 Express against 172 Control.
+
+18
+00:00:34,165 --> 00:00:35,154
+The checkout recovered.
+
+19
+00:00:35,853 --> 00:00:36,992
+The experiment didn't.
+
+20
+00:00:37,682 --> 00:00:38,831
+Approval isn't proof.
+
+21
+00:00:39,531 --> 00:00:40,270
+Readback is.

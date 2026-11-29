@@ -1,0 +1,132 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "The order that never happened",
+      "start": 0
+    },
+    {
+      "id": "audit",
+      "title": "See what the customer gets",
+      "start": 179
+    },
+    {
+      "id": "approval",
+      "title": "Fix just the affected checkout",
+      "start": 396
+    },
+    {
+      "id": "receipt",
+      "title": "Prove the fix",
+      "start": 582
+    },
+    {
+      "id": "gate",
+      "title": "Keep the rollout held",
+      "start": 811
+    },
+    {
+      "id": "end",
+      "title": "FalseGreen",
+      "start": 1035
+    }
+  ],
+  "captions": [
+    {
+      "text": "Your rollout looks green.",
+      "from": 0.358,
+      "to": 1.553
+    },
+    {
+      "text": "Your buyer can't pay.",
+      "from": 2.31,
+      "to": 3.495
+    },
+    {
+      "text": "Would you ship this?",
+      "from": 4.263,
+      "to": 5.185
+    },
+    {
+      "text": "Meet FalseGreen.",
+      "from": 5.963,
+      "to": 6.918
+    },
+    {
+      "text": "It follows a Flagsmith assignment all the",
+      "from": 7.675,
+      "to": 9.463
+    },
+    {
+      "text": "way to checkout, and finds exactly where Enterprise gets stuck.",
+      "from": 9.485,
+      "to": 12.425
+    },
+    {
+      "text": "The agent brings you one fix.",
+      "from": 13.193,
+      "to": 14.761
+    },
+    {
+      "text": "You approve it.",
+      "from": 15.518,
+      "to": 16.341
+    },
+    {
+      "text": "Flagsmith changes one flag.",
+      "from": 17.098,
+      "to": 18.634
+    },
+    {
+      "text": "Run it again.",
+      "from": 19.413,
+      "to": 20.257
+    },
+    {
+      "text": "Enterprise can buy.",
+      "from": 21.014,
+      "to": 22.155
+    },
+    {
+      "text": "Pro keeps Express.",
+      "from": 22.912,
+      "to": 24.042
+    },
+    {
+      "text": "Both checkouts are verified.",
+      "from": 24.81,
+      "to": 26.28
+    },
+    {
+      "text": "So ship it?",
+      "from": 27.048,
+      "to": 27.783
+    },
+    {
+      "text": "Hold.",
+      "from": 28.551,
+      "to": 29.055
+    },
+    {
+      "text": "The checkout recovered.",
+      "from": 29.812,
+      "to": 30.898
+    },
+    {
+      "text": "The experiment is still missing exposures.",
+      "from": 31.666,
+      "to": 33.728
+    },
+    {
+      "text": "See what customers get before everyone gets it.",
+      "from": 34.507,
+      "to": 36.734
+    },
+    {
+      "text": "FalseGreen.",
+      "from": 37.502,
+      "to": 38.27
+    }
+  ],
+  "duration": 1230
+}

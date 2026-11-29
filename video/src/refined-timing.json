@@ -1,0 +1,132 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "Two buyers at the same checkout",
+      "start": 0
+    },
+    {
+      "id": "audit",
+      "title": "Find the flag behind the failure",
+      "start": 368
+    },
+    {
+      "id": "approval",
+      "title": "Approve the scoped change",
+      "start": 502
+    },
+    {
+      "id": "receipt",
+      "title": "Verify both buyers",
+      "start": 672
+    },
+    {
+      "id": "gate",
+      "title": "Hold the rollout",
+      "start": 782
+    },
+    {
+      "id": "end",
+      "title": "FalseGreen",
+      "start": 1025
+    }
+  ],
+  "captions": [
+    {
+      "text": "Same checkout.",
+      "from": 0.354,
+      "to": 1.203
+    },
+    {
+      "text": "One buyer pays.",
+      "from": 1.897,
+      "to": 2.887
+    },
+    {
+      "text": "One can't.",
+      "from": 3.584,
+      "to": 4.291
+    },
+    {
+      "text": "Would you ship it?",
+      "from": 4.999,
+      "to": 5.766
+    },
+    {
+      "text": "Express is the new one-click checkout.",
+      "from": 6.464,
+      "to": 8.161
+    },
+    {
+      "text": "It skips the tax ID and purchase order that Enterprise needs.",
+      "from": 8.868,
+      "to": 11.586
+    },
+    {
+      "text": "FalseGreen traces that failure to a Flagsmith",
+      "from": 12.283,
+      "to": 14.163
+    },
+    {
+      "text": "flag and gives your team one change to review.",
+      "from": 14.183,
+      "to": 16.032
+    },
+    {
+      "text": "You approve.",
+      "from": 16.739,
+      "to": 17.446
+    },
+    {
+      "text": "Enterprise gets checkout with those fields.",
+      "from": 18.154,
+      "to": 19.952
+    },
+    {
+      "text": "Pro keeps one-click.",
+      "from": 20.659,
+      "to": 21.68
+    },
+    {
+      "text": "Same two buyers.",
+      "from": 22.387,
+      "to": 23.317
+    },
+    {
+      "text": "Now both orders go through.",
+      "from": 24.024,
+      "to": 25.358
+    },
+    {
+      "text": "Ready to roll out?",
+      "from": 26.065,
+      "to": 26.984
+    },
+    {
+      "text": "Hold.",
+      "from": 27.682,
+      "to": 28.146
+    },
+    {
+      "text": "Flagsmith recorded an uneven split.",
+      "from": 28.843,
+      "to": 30.642
+    },
+    {
+      "text": "A working checkout doesn't fix the experiment.",
+      "from": 31.349,
+      "to": 33.441
+    },
+    {
+      "text": "Know what customers get.",
+      "from": 34.158,
+      "to": 35.401
+    },
+    {
+      "text": "Before everyone gets it.",
+      "from": 36.108,
+      "to": 37.27
+    }
+  ],
+  "duration": 1200
+}

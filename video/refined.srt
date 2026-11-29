@@ -1,0 +1,75 @@
+1
+00:00:00,354 --> 00:00:01,203
+Same checkout.
+
+2
+00:00:01,897 --> 00:00:02,887
+One buyer pays.
+
+3
+00:00:03,584 --> 00:00:04,291
+One can't.
+
+4
+00:00:04,999 --> 00:00:05,766
+Would you ship it?
+
+5
+00:00:06,464 --> 00:00:08,161
+Express is the new one-click checkout.
+
+6
+00:00:08,868 --> 00:00:11,586
+It skips the tax ID and purchase order that Enterprise needs.
+
+7
+00:00:12,283 --> 00:00:14,163
+FalseGreen traces that failure to a Flagsmith
+
+8
+00:00:14,183 --> 00:00:16,032
+flag and gives your team one change to review.
+
+9
+00:00:16,739 --> 00:00:17,446
+You approve.
+
+10
+00:00:18,154 --> 00:00:19,952
+Enterprise gets checkout with those fields.
+
+11
+00:00:20,659 --> 00:00:21,680
+Pro keeps one-click.
+
+12
+00:00:22,387 --> 00:00:23,317
+Same two buyers.
+
+13
+00:00:24,024 --> 00:00:25,358
+Now both orders go through.
+
+14
+00:00:26,065 --> 00:00:26,984
+Ready to roll out?
+
+15
+00:00:27,682 --> 00:00:28,146
+Hold.
+
+16
+00:00:28,843 --> 00:00:30,642
+Flagsmith recorded an uneven split.
+
+17
+00:00:31,349 --> 00:00:33,441
+A working checkout doesn't fix the experiment.
+
+18
+00:00:34,158 --> 00:00:35,401
+Know what customers get.
+
+19
+00:00:36,108 --> 00:00:37,270
+Before everyone gets it.

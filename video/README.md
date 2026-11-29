@@ -1,5 +1,23 @@
 # The Green Lie
 
+[Watch Would You Ship It?](would-you-ship-v3.mp4) · [Captions](would-you-ship-v3.srt) · [Previous cut](would-you-ship-v2.mp4)
+
+**Would You Ship It?** is a 40-second FalseGreen launch film. Flying checkout tiles give way to two opposite outcomes and an opening release question. The film shows why Express, the one-click checkout, works for Pro and fails for Enterprise. The Enterprise buyer's failed upgrade, the workbench approval, and the successful checkout are recorded in the sandbox. The exposure counts come from the saved connected replay.
+
+ClimbX and tessel informed the pacing. This cut ties its transitions to the purchase itself through a printed order result, a checkout scan, a human approval switch, and a release gate that stops mid-motion. [Revid references #13 and #19](https://www.revid.ai/claude-motion-graphics)
+
+From this folder, render the cut from the captured footage and audio.
+
+```sh
+npm ci
+node checkout-frames.cjs
+npm run render -- FalseGreenWouldYouShip would-you-ship-v3.mp4 --codec=h264 --audio-codec=aac --crf=20
+```
+
+Use `python voice.py --refined` followed by `python refined-mix.py` to rebuild the local narration and sound. Use `python eleven-launch.py --refined` in place of the first command to generate ElevenLabs narration and effects when your account is connected. The [sound cue list](refined-sound.json) records each sound and its placement.
+
+## The original cut
+
 [Watch the cinematic film](demo.mp4) · [Plain cut](demo-plain.mp4) · [Subtitles](demo.srt)
 
 The opening green check fractures into the two customers hidden inside an aggregate checkout result. Follow Enterprise and Pro through a scoped proposal, operator approval, application readback, and the separate decision to hold rollout.
@@ -28,3 +46,15 @@ npm run render -- TheGreenLie demo.mp4 --codec=h264 --audio-codec=aac --crf=20 -
 [Narration](narration.json) · [Composition](src/index.jsx) · [Motion graphics](src/Art.jsx) · [Screen inserts and experiment scenes](src/Scenes.jsx) · [Sound design](score.py)
 
 For a new take, start the production build in sandbox mode at `127.0.0.1:3054`, install Playwright's FFmpeg encoder and Chrome, then run `node capture.cjs`. To regenerate the voice, install Python 3.12 and `edge-tts==7.3.1`, create `.work/`, then run `python voice.py` and `python plain.py`. The second command assembles the mixed sound, screen plate, and fallback film from the captured take. Run the render command above to export the cinematic version.
+
+### 43-second launch cut
+
+[Watch the simple-audio cut](launch-simple.mp4) · [Captions](launch-simple.srt) · [Script](launch-narration.json)
+
+The launch cut opens on the broken Enterprise checkout. When both checkouts pass, the recorded exposure mismatch still holds the rollout. The composition uses the same sandbox recording with tighter crops and a separate mix. With an ElevenLabs key in the gitignored project `.env.local`, generate the voice, captions, and three sound cues from this folder.
+
+```sh
+python eleven-launch.py
+python launch-mix.py
+npm run render -- FalseGreenLaunch launch.mp4 --codec=h264 --audio-codec=aac --crf=20
+```

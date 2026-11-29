@@ -1,0 +1,18 @@
+[
+  ["dot", "hook", 0.08, 0.45],
+  ["whoosh", "hook", 1.35, 0.35],
+  ["impact", "hook", 3.25, 0.72],
+  ["brand", "brand", 0.05, 0.70],
+  ["whoosh", "audit", 0.0, 0.45],
+  ["tick", "audit", 1.45, 0.42],
+  ["tick", "audit", 2.35, 0.42],
+  ["whoosh", "contain", 0.0, 0.40],
+  ["approve", "contain", 2.45, 0.85],
+  ["whoosh", "verify", 0.0, 0.40],
+  ["chime", "verify", 1.15, 0.75],
+  ["chime", "verify", 1.65, 0.65],
+  ["flash", "gate", 0.0, 0.55],
+  ["hold", "gate", 1.55, 0.95],
+  ["whoosh", "end", 0.05, 0.42],
+  ["brand", "end", 1.75, 0.65]
+]

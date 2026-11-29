@@ -1,0 +1,22 @@
+[
+  ["paper", "hook", 1.05, 0.58, "Dry thermal receipt printer, one short feed followed by a paper tear. Tight, tactile, no room tone."],
+  ["stamp", "hook", 1.63, 0.28, "Firm rubber stamp against a paper receipt on a desk. Single punchy tap, zero reverb."],
+  ["paper", "hook", 2.55, 0.48],
+  ["break", "hook", 3.06, 0.90, "One short failed-checkout sound. Dry digital glitch snaps into a low, solid impact. Clean silence after the hit. No voice or music."],
+  ["sweep", "hook", 0.14, 0.34, "Quick soft mechanical scanning sweep with paper and faint electronic zip, no futuristic laser. A brief transition into silence."],
+  ["stamp", "Would you ship", 0, 0.60],
+  ["sweep", "Express is", 0, 0.52],
+  ["stamp", "It skips", 0, 0.29],
+  ["stamp", "It skips", 0.26, 0.24],
+  ["brand", "audit", 0.12, 0.47, "Two glassy synth notes a fifth apart. A precise, quiet brand signature with warm tape texture and a clean decay. No long music."],
+  ["sweep", "audit", 1.67, 0.52],
+  ["approve", "approval", 1.22, 1.00, "A close mechanical switch click followed by a short warm two-note confirmation. Distinct attack, no speech, dry mix."],
+  ["sweep", "approval", 3.10, 0.52],
+  ["verify", "receipt", 0.59, 0.72, "A bright, fast two-note successful payment confirmation. Soft first note and clear higher second note, short dry tail. No speech."],
+  ["verify", "receipt", 1.05, 0.57],
+  ["paper", "receipt", 1.67, 0.58],
+  ["hold", "gate", 1.63, 1.00, "Heavy metal latch closes and stops a moving mechanism. Short bass pulse under a mechanical clack, followed by silence. No speech."],
+  ["sweep", "gate", 2.68, 0.52],
+  ["brand", "end", 0.24, 0.63],
+  ["brand", "end", 1.43, 0.33]
+]

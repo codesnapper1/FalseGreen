@@ -1,0 +1,8 @@
+[
+  ["hook", "The order that never happened", "Your rollout looks green. Your buyer can't pay. Would you ship this?"],
+  ["audit", "See what the customer gets", "Meet FalseGreen. It follows a Flagsmith assignment all the way to checkout, and finds exactly where Enterprise gets stuck."],
+  ["approval", "Fix just the affected checkout", "The agent brings you one fix. You approve it. Flagsmith changes one flag."],
+  ["receipt", "Prove the fix", "Run it again. Enterprise can buy. Pro keeps Express. Both checkouts are verified."],
+  ["gate", "Keep the rollout held", "So ship it? Hold. The checkout recovered. The experiment is still missing exposures."],
+  ["end", "FalseGreen", "See what customers get before everyone gets it. FalseGreen."]
+]

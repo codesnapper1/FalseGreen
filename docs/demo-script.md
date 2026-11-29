@@ -1,35 +1,40 @@
-# FalseGreen · Two-minute Track 02 demo
+# FalseGreen · Two-minute Toggle Wars demo
 
-## Three-sentence pitch
+## Submission pitch
 
-FalseGreen helps release engineers recover a broken checkout while protecting the integrity of a Flagsmith experiment. It traces where exposure counts diverged, asks a human to approve one containment flag, and verifies the same two checkouts before and after. The team gets a receipt showing what recovered and what still blocks rollout.
+FalseGreen helps release engineers recover a broken checkout while keeping an unreliable Flagsmith experiment on hold. A coding agent reads the evidence over MCP, a human approves one scoped flag change, and FalseGreen verifies the same two checkout identities again. The team gets a receipt showing which path recovered and why the deterministic rollout gate is still held.
 
-## Recording preflight
+## Recording setup
 
-- Open the connected workbench and the containment flag in the same dedicated Flagsmith environment. Keep the environment and synthetic traffic labels visible. Hide the operator token and all credentials.
-- Refresh the existing experiment results in Flagsmith and run `npm run traffic:replay -- --reconcile` to match the existing manifest to the new result timestamp. This reuses the same replay. Run `npm run flagsmith:setup` and confirm that the workbench shows both the exposure trace and the checkout validator.
-- The latest verified run left containment on. In the dedicated demo environment, use **Review undo** and approve that exact reversal before recording a fresh approval. Confirm that the flag is off and that the Enterprise probe reproduces 422. Keep the connected workbench ready for a fresh audit.
-- Keep the sandbox ready on a separate instance. If Flagsmith or the checkout validator drops during a live presentation, show the connected recording or switch to the labeled sandbox. If a write has already been attempted, run the audit and recheck the flag and checkout before proposing another change.
+- Open the **Flagsmith Development** dashboard, the connected [workbench](http://127.0.0.1:3001/workbench), and a coding agent with [FalseGreen MCP configured](../README.md#read-only-mcp-for-coding-agents). Give the MCP process reviewer access only. Keep credentials and terminal setup out of the capture.
+- Refresh the experiment results in Flagsmith and run `npm run traffic:replay -- --reconcile` against the existing synthetic manifest. If containment is already on, use **Review undo** in the dedicated test environment and verify that it is off before filming.
+- Run **Run audit** once on the workbench before the agent calls its tools. The MCP `audit` tool reads that checkout evidence. Rehearse the Enterprise 422 and Pro 200 baseline, and keep the live flag tab ready to show off and on.
+- Keep a fresh sandbox on a separate port as a fallback. Label its data as seeded. If connected readback is incomplete after the real write, click **Recheck flag and checkout** and wait for verification. If the outage persists, use the sandbox for the workflow demonstration and label any connected evidence by its recording. Use the actual counts shown in the live run.
 
 ## Two-minute script
 
 | Time | Show | Say |
 |---|---|---|
-| 0:00–0:10 | Workbench with the connected synthetic run | “Our replay assigned 178 checkouts to Express. Only 73 appeared in Flagsmith, and Enterprise checkout was failing. Would you ship?” |
-| 0:10–0:30 | Run audit and open **Trace exposures**. Keep the three counts and configured split visible. | “FalseGreen compares what the replay assigned, what it queued, and what Flagsmith recorded. The replay deliberately omitted 105 Express events before sending. The two sides agree on 73 recorded Express exposures.” |
-| 0:30–0:55 | Show Enterprise Express 422, Pro Express 200, and the exact flag proposal. Briefly show the off value in Flagsmith. | “Enterprise Express skipped the required VAT and purchase-order fields. Pro passes. I’m approving a separate containment flag that routes eligible Enterprise checkouts to Standard while preserving experiment assignment.” |
-| 0:55–1:15 | Approve in the workbench. Refresh the same flag in Flagsmith and show it on. | “I approve this specific change. The CLI applies it, and here is the resulting value in Flagsmith’s own dashboard.” |
-| 1:15–1:42 | Show both checkout readbacks side by side and expand the rollout blocker. | “The same Enterprise identity is still assigned Express and now completes on Standard. Pro still completes on Express. The 50/50 experiment still has about a 70/30 recorded split, so the rollout stays held.” |
-| 1:42–2:00 | Copy the audit summary and leave the two checkout results on screen. | “The engineer gets one receipt for the failure, the approved change, both checkout results, and the remaining release blocker. That is the handoff from checkout recovery to experiment investigation.” |
+| **0:00–0:10** | **Decision evidence** beside Enterprise Express 422 and Pro Express 200. | “Express checkout looked good in the aggregate. Enterprise customers would get a 422. Would you ship?” |
+| **0:10–0:35** | Ask the coding agent to check Express rollout. Show calls to `audit`, `gate`, and `explain` and the returned `BLOCK`. Highlight **178 assigned → 73 queued → 73 recorded**. | “The agent reads FalseGreen over MCP. In this synthetic replay, we deliberately skipped 105 Express exposures before sending. Flagsmith recorded 73 Express exposures. FalseGreen’s rules hold rollout because the sample fails the 50/50 allocation check.” |
+| **0:35–0:58** | Show containment off in Flagsmith. Switch to **Review proposed change**. Point at the environment, flag, and off-to-on change. Enter the operator token off-screen and click **Approve containment**. | “The proposed change is one containment flag in Development. I review it and approve it as the operator. The Flagsmith CLI applies the change. The experiment stays assigned as before.” |
+| **0:58–1:33** | Refresh the flag state in Flagsmith to show on. Show the before-and-after readbacks. If needed, click **Recheck flag and checkout**. Then show the agent call `receipt` and `gate`. | “Flagsmith confirms the flag is on. The same Enterprise identity stays assigned to Express and now completes on Standard. Pro stays on Express and returns 200. The agent reads the verified receipt. Rollout is still held because the recorded allocation is still skewed.” |
+| **1:33–1:52** | Show the benchmark. Lead with alert to flag publication, then keep both full-task pairs visible. | “In the instrumented pair, the flag was published in 15.8 seconds with FalseGreen versus 76.6 manually. One operator ran both pairs, and full-task timing was mixed.” |
+| **1:52–2:00** | End on the verified receipt and the hold decision. | “The team can show exactly what recovered and what still blocks the release.” |
 
-If the local run shows different counts, use the counts on screen. If you include the benchmark in the video, lead with the instrumented pair and show the first result on the same slide. Say “In the FalseGreen-first trial, one operator finished in 28.8 seconds with FalseGreen versus 79.1 seconds manually. Flagsmith’s version history shows the gap opened before the flag change. The manual-first trial went the other way.”
+**Prompt for the coding agent**
 
-## Likely judge questions
+> Use FalseGreen's `audit`, `gate`, and `explain` tools. Tell me which checkout failed, what the rollout verdict is, and what needs an operator's review. After I approve, read `receipt` and `gate` and report what changed.
 
-1. **Why use this if Flagsmith and Gavel already flag sample-ratio mismatch?** FalseGreen ties the warning to the assignment and queue stages in a reconciled replay. In the same workflow, a human approves an application-level mitigation and sees two concrete checkout outcomes.
-2. **Did you prove a production root cause?** The replay deliberately skipped records at enqueue time. Its aggregate counts match the real Flagsmith metric snapshot. Establishing a real incident’s root cause would require identity-level instrumentation at each boundary.
-3. **What keeps the agent from changing production on its own?** The reviewer can read and audit. A separate operator token and explicit approval of the current proposal are required for the write. The server rechecks the baseline, records approval intent, and serializes connected writes.
-4. **The checkout is fixed, so why is the rollout still held?** The probes verify containment for two known identities. A broader release requires current experiment and cohort evidence, including an acceptable allocation and a credible interval wholly above zero.
-5. **What happens when the provider or application flakes during the demo?** Missing required evidence holds the gate, and the operator can reconcile readback without another write. Missing optional replay evidence hides the trace and leaves the live audit usable. The sandbox provides the same walkthrough with labeled fixture evidence.
-6. **Where did the time difference come from?** In the FalseGreen-first pair, the manual flag change was published 76.6 seconds after the alert, versus 15.8 seconds with FalseGreen. The manual dashboard, checkout checks, and flag review were timed together. FalseGreen took longer after publication and needed a verification recheck. The net difference was 50.3 seconds in that pair. The manual-first pair was 16.8 seconds slower with FalseGreen. [Trial setup and results](timing-trial.md)
-7. **Could another team use it?** The read path can connect to a different Flagsmith environment and a custom dry-run validator. The current incident policy is built around Enterprise and Pro checkout and a separate containment flag.
+## Judge Q&A
+
+1. **Where is the AI or agent?** An external coding agent calls our four read-only MCP tools and can summarize the findings. The workbench generates the proposal from checkout evidence. A human approves the write. FalseGreen's rollout verdict comes from deterministic rules.
+2. **Why use this when Flagsmith already has a dashboard?** The dashboard shows the flag and experiment data. FalseGreen connects those records to the application behavior for the same identities, rechecks the approved change, and creates a single receipt.
+3. **What is simulated and what is real?** The connected demo uses real Flagsmith Management API reads, SDK evaluations, and a CLI write to Development. The traffic, test identities, and Acme checkout are synthetic. The sandbox uses a seeded experiment snapshot and local checkout validation.
+4. **How does this differ from agents that create flags or clean them up?** FalseGreen addresses the incident after a flag exists. It verifies what the flag actually changed in the application and preserves a separate decision about whether the experiment can roll out.
+5. **Can the coding agent change a flag by itself?** The MCP tools expose reads only. The connected approval and undo handlers require the operator token and a current proposal. Keep the operator and Flagsmith write credentials outside the agent's access.
+6. **Why is rollout held after checkout recovers?** The two successful readbacks verify containment. Rollout also requires trustworthy experiment and cohort evidence. The sample in this run still fails the allocation check.
+7. **What did the benchmark prove?** In the instrumented pair, alert to publication went from 76.6 seconds manually to 15.8 with FalseGreen. Both workflows verified the checkout paths. FalseGreen automated those checks and saved a receipt. It finished the full task faster in one pair and slower in the other. [Trial breakdown](timing-trial.md)
+8. **What happens if Flagsmith or the checkout validator is unavailable?** The gate stays closed and the workbench reports missing evidence. A readback recheck can verify an acknowledged change once the provider recovers. The sandbox gives judges a separate rehearsal path.
+9. **What would make you trust the exposure explanation in production?** The replay has a known omission point and reconciles aggregate counts with Flagsmith. For a production diagnosis, I would correlate assignment and delivery records by identity and check each handoff.
+10. **What would another team need to adopt it?** A Flagsmith experiment, reconciled cohort evidence, and a dry-run checkout validator that uses the app's normal flag evaluation and request checks. The current policy is scoped to the Enterprise and Pro scenario. [Integration contract](../README.md#integrate-your-checkout)

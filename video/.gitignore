@@ -6,4 +6,6 @@ public/*.mp4
 public/*.wav
 public/*.mp3
 public/*.webm
+!public/checkout-source.webm
 public/filmframes/
+public/checkout-frames/
