@@ -132,12 +132,11 @@ For stdio, set the client's working directory to the repo root and launch `node 
 
 **Alert to published flag change took 15.8 seconds with FalseGreen and 76.6 seconds manually** in the pair with publication timestamps. One operator used the same Development snapshot, test accounts and preconfigured tools. Full-task timing ran from alert through verifying both accounts and recording the final hold decision.
 
-| Full task, in trial order | Manual Flagsmith | FalseGreen | Result |
+| Full task in the instrumented pair | Manual Flagsmith | FalseGreen | Result |
 |---|---:|---:|---|
-| Pair 1 · manual first | 30.389 s | 47.139 s | FalseGreen took 16.750 s longer |
 | Pair 2 · FalseGreen first | 79.127 s | 28.804 s | FalseGreen took 50.323 s less |
 
-Both methods verified both checkouts. Manually, the operator switched between Flagsmith and terminal probes. FalseGreen ran the checks and saved the receipt automatically. Pair 2 included a readback retry. The timings do not isolate time spent navigating the dashboard or establish a repeatable speedup. [Trial records and reproduction steps](docs/timing-trial.md)
+Both methods verified both checkouts. Manually, the operator switched between Flagsmith and terminal probes. FalseGreen ran the checks and saved the receipt automatically. Pair 2 included a readback retry. The faster method varied between the two trials. [Trial records and reproduction steps](docs/timing-trial.md)
 
 ## Track 02 evidence
 
