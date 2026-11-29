@@ -6,7 +6,6 @@
   <a href="https://github.com/codesnapper1/FalseGreen/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/codesnapper1/FalseGreen/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Toggle Wars Track 01 and Track 02" src="https://img.shields.io/badge/Toggle%20Wars-Track%2001%20%C2%B7%20Track%2002-6E56CF">
   <img alt="Gate eval 8/8" src="https://img.shields.io/badge/gate%20eval-8%2F8-2EA043">
-  <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-blue">
 </p>
 
 <p align="center">
@@ -185,5 +184,3 @@ The same release question applies to a signup redesign: can both a first-time vi
 | `scripts/replay-traffic.ts`, `scripts/time-trial.ts` | Synthetic replay and operator timing trial |
 | `docs/` | [Track 01](docs/track-01-test-something-real.md), [setup](docs/flagsmith-setup.md), [timing trial](docs/timing-trial.md), [demo script](docs/demo-script.md), [research](docs/research) |
 | `video/` | Remotion sources and the submitted demo films |
-
-Released under the [MIT License](LICENSE).
