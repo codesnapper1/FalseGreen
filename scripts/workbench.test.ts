@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -9,6 +10,7 @@ import { middleware } from "../src/middleware";
 import { runCheckoutProbes } from "../src/lib/checkoutExecution";
 import { composeAuditReport, loadAuditEvidence } from "../src/lib/auditBuilder";
 import { applyProposal, ChangeConflict, operatorAuthorized, refreshProbes } from "../src/lib/changeApproval";
+import { approveChange } from "../src/lib/approveChangeRoute";
 import { beginOperation, checkpoint, closeLiveDatabase, readLiveSession } from "../src/lib/liveState";
 import { startWorkflow } from "../src/lib/workflow";
 import type { WorkbenchSession } from "../src/lib/workbenchSession";
@@ -43,6 +45,62 @@ test("connected access separates reviewer reads from operator writes", async (t)
   assert.equal(operatorAuthorized(write), true);
   write.headers.set("origin", "https://different.example.test");
   assert.equal((await middleware(write)).status, 403);
+});
+
+test("reviewer and tokenless requests cannot reach the connected flag write handler", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "falsegreen-mcp-approval-"));
+  const env = { FALSEGREEN_MODE: "flagsmith", FALSEGREEN_STATE_DB: join(dir, "state.sqlite"),
+    FALSEGREEN_OPERATOR_TOKEN: "operator-fixture", FLAGSMITH_API_KEY: "key-fixture", FLAGSMITH_ENV_KEY: "fixture",
+    FLAGSMITH_PROJECT_ID: "12", FALSEGREEN_CHECKOUT_PROBE_URL: "https://checkout.example.test/dry-run" };
+  const previous = { ...process.env };
+  Object.assign(process.env, env);
+  t.after(() => {
+    for (const key of Object.keys(env)) {
+      if (previous[key] === undefined) delete process.env[key];
+      else process.env[key] = previous[key];
+    }
+    rmSync(dir, { recursive: true, force: true });
+  });
+  const fetch = t.mock.method(globalThis, "fetch", () => { throw new Error("Provider must not be called"); });
+  for (const [route, desired] of [["approve", true], ["rollback", false]] as const) {
+    for (const authorization of ["", "Basic " + Buffer.from("reviewer:read-only").toString("base64"), "Bearer wrong-token"]) {
+      const request = new Request(`http://localhost/api/${route}`, { method: "POST", headers: { authorization },
+        body: JSON.stringify({ proposalId: "94967fbf-1cb4-40be-ac5c-6122f1fb3330" }) });
+      assert.equal((await approveChange(request, desired)).status, 403);
+    }
+  }
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+test("MCP stdio exposes four read-only tools and rejects approval requests", () => {
+  const env = { ...process.env };
+  delete env.FALSEGREEN_MCP_WORKBENCH_URL;
+  delete env.FALSEGREEN_MCP_REVIEWER_PASSWORD;
+  const requests = [
+    { id: 1, method: "initialize", params: { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "test", version: "1.0.0" } } },
+    { method: "notifications/initialized" },
+    { id: 2, method: "tools/list" },
+    ...["audit", "gate", "receipt", "explain", "approve", "rollback"].map((name, index) =>
+      ({ id: index + 3, method: "tools/call", params: { name, arguments: {} } })),
+    { id: 9, method: "tools/call", params: { name: "audit", arguments: { operatorToken: "fixture" } } },
+  ];
+  const result = spawnSync(process.execPath, ["--import", "tsx", "scripts/mcp.ts"], {
+    env, encoding: "utf8", timeout: 12_000,
+    input: requests.map(request => JSON.stringify({ jsonrpc: "2.0", ...request })).join("\n") + "\n",
+  });
+  assert.equal(result.status, 0, result.error?.message ?? result.stderr);
+  const responses = result.stdout.trim().split(/\r?\n/).map(line => JSON.parse(line));
+  assert.deepEqual(responses.map(r => r.id), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  assert.equal(responses[0].result.protocolVersion, "2025-11-25");
+  assert.deepEqual(responses[1].result.tools.map((tool: { name: string }) => tool.name), ["audit", "gate", "receipt", "explain"]);
+  assert.ok(responses[1].result.tools.every((tool: { annotations: { readOnlyHint: boolean } }) => tool.annotations.readOnlyHint));
+  const output = (index: number) => JSON.parse(responses[index].result.content[0].text);
+  assert.equal(output(2).checkouts.enterprise.status, 422);
+  assert.equal(output(2).checkouts.pro.status, 200);
+  assert.equal(output(3).status, "BLOCK");
+  assert.equal(output(4).receipt, null);
+  assert.equal(output(5).verdict, output(3).status);
+  assert.deepEqual(responses.slice(-3).map(r => r.error.code), [-32602, -32602, -32602]);
 });
 
 test("operator approval verifies only the scoped change, rejects replay and supports undo", async () => {

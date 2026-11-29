@@ -12,6 +12,7 @@
     "flagsmith:setup": "tsx scripts/setup-flagsmith.ts",
     "traffic:replay": "tsx scripts/replay-traffic.ts",
     "trial:time": "tsx scripts/time-trial.ts",
+    "mcp": "tsx scripts/mcp.ts",
     "test": "tsx scripts/verify-stats.ts && tsx --test scripts/workbench.test.ts",
     "flagsmith:check": "curl -sf http://localhost:3000/api/status",
     "rollout:check": "tsx scripts/check-rollout.ts"

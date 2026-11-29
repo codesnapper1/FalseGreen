@@ -1,10 +1,24 @@
 # FalseGreen
 
-**A release workbench for Flagsmith experiments.** Reproduce the checkout failure, approve one scoped flag change, and verify what each customer path serves before deciding whether to ship.
+**FalseGreen verifies what a Flagsmith change actually does to each tested customer path.**
 
-[Toggle Wars · Track 02](https://www.wemakedevs.org/hackathons/flagsmith)
+[Toggle Wars · Track 02 · AI Agents and Feature Flags](https://www.wemakedevs.org/hackathons/flagsmith)
 
-[Run the demo](#run-the-demo) · [Developer benchmark](#developer-benchmark) · [Architecture](#how-it-works) · [Connect Flagsmith](#connect-flagsmith) · [Deploy and run in CI](#deploy-and-run-in-ci)
+## TL;DR
+
+- One audit reproduces the Enterprise checkout failure and checks that Pro still works.
+- FalseGreen proposes a single containment flag change for a human operator to approve.
+- After the write, FalseGreen reads back the flag, allocation, and both checkout paths.
+- In the connected demo, Enterprise went from HTTP 422 to 200 and Pro stayed at 200.
+- The deterministic gate still held rollout because the recorded exposure split failed the allocation check.
+
+**Demo video** · `<add-public-demo-video-url>` · [Two-minute walkthrough](docs/demo-script.md)
+
+[Run the demo](#run-the-demo) · [Flagsmith integration](#how-flagsmith-is-used) · [Developer benchmark](#developer-benchmark) · [Connect Flagsmith](#connect-flagsmith)
+
+![FalseGreen sandbox checklist showing verified containment and a held rollout](docs/verification-checklist.jpg)
+
+*Sandbox screenshot using seeded experiment evidence. The connected run below used real Flagsmith calls and synthetic test identities.*
 
 ## The incident
 
@@ -18,6 +32,25 @@ Express checkout looked promising in the aggregate. It was also dropping the VAT
 | Full rollout | Held | **Held** |
 
 **Why rollout stayed held.** The replay assigned 178 identities to Express, deliberately omitted 105 exposure events before sending, and queued 73. The Flagsmith metric recorded 73 Express and 172 Control exposures against a 50/50 plan. Containment repaired the tested checkout. The recorded sample still fails the allocation check. [Connected walkthrough and judge Q&A](docs/demo-script.md)
+
+## How Flagsmith is used
+
+| Surface | What FalseGreen does |
+|---|---|
+| **Management API** | Reads the experiment configuration and allocation. [Integration](src/lib/flagsmith/integration.ts) |
+| **Experiment results** | Reads recorded exposures, conversions, and native sample-ratio and lift evidence when available. The deterministic gate uses these signals with cohort and checkout checks. [Audit rules](src/lib/auditBuilder.ts) |
+| **SDK evaluation** | Resolves flag values for the same Enterprise and Pro test identities before and after containment. The report tracks assignment and the checkout path actually served. [Checkout evaluation](src/lib/checkoutExecution.ts) |
+| **CLI writes** | Updates `checkout_enterprise_containment` in the configured project and environment after operator authorization and a baseline check. FalseGreen then verifies the flag and application outcomes. [Approval path](src/lib/approveChangeRoute.ts) · [CLI integration](src/lib/flagsmith/integration.ts) |
+
+## Track 02 judging evidence
+
+| Criterion | Where to verify it |
+|---|---|
+| **Use of Flagsmith** | The [integration](src/lib/flagsmith/integration.ts) implements the CLI write, Management API reads, experiment results, and identity evaluation. |
+| **Impact and developer time** | See the Enterprise 422→200 and Pro 200→200 results. The [benchmark](docs/timing-trial.md) records both timed pairs and the flag publication split. |
+| **Creativity** | A verified containment change can coexist with a blocked rollout. The [verification screen](docs/verification-checklist.jpg) and [gate rules](src/lib/auditBuilder.ts) show the two outcomes. |
+| **Human approval** | The [approval handler](src/lib/approveChangeRoute.ts) checks the operator token in connected mode before applying the current proposal. |
+| **Clear output and video** | The [verification screen](docs/verification-checklist.jpg) shows the checkout results and remaining blocker. The [two-minute script](docs/demo-script.md) follows the same workflow. |
 
 ## Run the demo
 
@@ -36,22 +69,20 @@ Open [the local workbench](http://localhost:3000/workbench). A fresh checkout st
 | **Review proposed change → Approve containment** | The proposal shows one flag change. The receipt shows Enterprise switching to Standard and Pro staying on Express. |
 | **Decision evidence** | Checkout verification passes while the exposure allocation keeps the rollout blocked. |
 
-![FalseGreen sandbox verification checklist showing the checkout checks passed and the full rollout held](docs/verification-checklist.jpg)
-
-_Sandbox screenshot. The sandbox uses seeded experiment data and the bundled checkout validator._
-
 Use **Review undo** to restore the failing checkout, or **Reset demo** to clear the current browser session. **Inspector** shows the request evidence and **Activity → Copy audit summary** captures the decision. To rehearse a missing readback, select **Demo scenario: application readback unavailable** during sandbox approval, then use **Recheck flag and checkout**.
 
 ## Developer benchmark
 
-One developer performed the same task twice with each workflow, using the same alert, tools prepared in advance, snapshot, and synthetic identities. The timer stopped after both checkouts were verified and the operator entered the hold decision.
+**Alert to flag publication took 15.8 seconds with FalseGreen and 76.6 seconds manually** in the instrumented pair. The timer started at the same incident alert and ended this interval when Flagsmith published the flag version. The manual run timed experiment review, baseline checks, and flag review together.
 
-| Trial order | Manual Flagsmith | FalseGreen | Observed difference |
+FalseGreen automatically checked both checkout paths and saved a receipt showing the approved change and readbacks. The manual operator verified both paths using separate dry-run commands. FalseGreen took longer after publication in the instrumented pair, which included a readback recheck.
+
+| Full task, through the operator's hold decision | Manual Flagsmith | FalseGreen | Observed difference |
 |---|---:|---:|---|
 | FalseGreen first · instrumented | 79.127 s | **28.804 s** | **50.323 s faster** |
 | Manual first | 30.389 s | 47.139 s | 16.750 s slower |
 
-Flagsmith version history shows where the time went in the instrumented pair. The manual workflow took **76.586 s** from alert to flag publication. FalseGreen took **15.813 s**. Manual experiment review, baseline checks, and flag review were timed together, so the record cannot isolate one as the cause. After publication, FalseGreen took longer and needed a verification recheck. The two pairs show mixed results from one operator. [Saved timings and methodology](docs/timing-trial.md)
+One operator ran both pairs in opposite orders with the same snapshot, synthetic identities, and preconfigured tools. The full-task results were mixed. [Saved timings and methodology](docs/timing-trial.md)
 
 **Run the comparison.** Start the connected demo with containment off and a fresh reconciled snapshot. Keep the same snapshot and identities for both runs. Run `npm run trial:time` and follow the prompts. For manual checkout probes, run `npm run trial:time -- --manual-check` in a second terminal. The timer defaults to port 3001. Set `FALSEGREEN_TRIAL_URL=http://127.0.0.1:3000` when running the standard dev server. Completed pairs are saved under `.falsegreen/trials/`.
 
@@ -76,6 +107,27 @@ flowchart LR
 | **Gate** | Evaluates experiment integrity, cohort harm, statistical evidence, and application readback independently of the containment outcome. [Gate endpoint](src/app/api/gate/route.ts) |
 
 The current incident policy covers Enterprise and Pro checkout. The replay trace verifies aggregate counts from this synthetic run. A production exposure investigation would require records by identity at the assignment, queue, and recording stages.
+
+### Read-only MCP for coding agents
+
+Configure your MCP client to launch `node --import tsx scripts/mcp.ts` from the repository root over stdio. The server provides `audit`, `gate`, `receipt`, and `explain`. Without connected settings, the tools show an independent sandbox baseline. The sandbox has no shared browser receipt.
+
+For connected evidence, pass `FALSEGREEN_MCP_WORKBENCH_URL` and `FALSEGREEN_MCP_REVIEWER_PASSWORD` to the MCP subprocess. Use the connected workbench URL and its existing reviewer password. The subprocess reads the workbench over GET, reusing its audit and gate functions. Connected checkout results and receipts come from the workbench, so run the audit there to refresh the checkout checks. The MCP server does not load `.env.local`. Keep operator and Flagsmith write credentials out of the agent's environment and file access.
+
+The tools take no arguments. The coding agent can summarize the recorded checks. The verdict comes from FalseGreen's deterministic rules.
+
+```text
+Human → agent: Check whether Express checkout can ship.
+Agent → audit(): Read experiment and checkout evidence.
+Agent → gate(): Read the deterministic rollout verdict.
+Agent → explain(): Get the evidence behind the hold.
+Agent → human: Enterprise Express fails. Review containment in FalseGreen.
+Human → workbench: Review the exact flag proposal and approve with the operator token.
+Human → workbench: Recheck if the initial verification is incomplete.
+Agent → receipt(): Read the verified flag and both checkout outcomes.
+Agent → gate(): Check whether the release is still held.
+Agent → human: Enterprise recovered, Pro still passes, and the recorded mismatch holds rollout.
+```
 
 ## Connect Flagsmith
 
