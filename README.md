@@ -1,22 +1,24 @@
 # FalseGreen
 
-**Would you ship a faster checkout if your Enterprise customer couldn't place an order?**
+**The flag is on. Can the people who received it actually use the feature?**
 
-1. Express is the new one-click checkout. In our test, it dropped the tax ID and purchase order that the Enterprise plan requires. The Pro plan could still check out.
-2. A release engineer runs one audit. Their coding agent can read which checkout failed and show the workbench's proposed Flagsmith change.
-3. The engineer approves one containment flag. FalseGreen uses the Flagsmith CLI to enable it in Development.
-4. FalseGreen retries the same two accounts. Enterprise succeeds on Standard checkout. Pro still succeeds on Express.
-5. **Full rollout stays blocked.** The checkouts recovered, but missing experiment events make the apparent improvement unreliable.
+FalseGreen helps release engineers verify feature rollouts in Flagsmith. An experiment can look healthy overall while one group of users can no longer finish a task. Before expanding the rollout, the team needs to know who was affected, whether the fix worked for them, and whether the experiment data supports shipping to everyone.
+
+1. **Reproduce.** The workbench compares the version Flagsmith assigned to each test account with what the application served and whether the task succeeded.
+2. **Review.** A coding agent can read the findings and the proposed flag change. A human reviews the exact change before the workbench applies it through the Flagsmith CLI.
+3. **Verify.** FalseGreen retries the same accounts and saves a before-and-after receipt. Its rules then assess whether the evidence supports a wider rollout. A fix can work for the affected users while the wider release stays on hold.
 
 [Watch the 40-second demo](video/would-you-ship-v3.mp4) · [Watch the full walkthrough](video/demo.mp4) · [Run the sandbox](#run-the-demo)
 
 **Gate evaluation · 8/8 seeded cases matched their expected verdicts.** Reproduce with `npm run eval:gate`. [Scenarios](scripts/eval-gate.ts)
 
+## The demo: a checkout rollout
+
+Acme is testing **Express**, a one-click alternative to its Standard checkout. **Enterprise** and **Pro** are two customer plans. Enterprise orders require a tax ID and purchase order. Express drops those fields, so the Enterprise test order fails. Pro can still buy. The workbench proposes sending Enterprise back to Standard while keeping Pro on Express.
+
 ![FalseGreen sandbox receipt showing Enterprise recovered, Pro unaffected, and full rollout blocked](docs/verification-checklist.jpg)
 
-*This screenshot is from the sandbox. The receipt below describes a separate run against Flagsmith Development with synthetic traffic.*
-
-## What the operator verified
+*The screenshot shows the seeded sandbox. The table shows what happened when an operator approved that change in a real Flagsmith Development environment using synthetic traffic.*
 
 | Connected Development run | Before approval | After approval |
 |---|---|---|
@@ -101,4 +103,6 @@ The connected demo reads and writes a real Flagsmith Development environment. Tr
 
 ## Integrate your checkout
 
-To evaluate your application for release, supply a dry-run validator that executes its normal checkout rules and a reconciled cohort data source. The current policy covers Enterprise and Pro. The bundled Acme validator can demonstrate containment, but a connected release requires application evidence from your own validator. CI can read the same gate with `npm run rollout:check`. [Checkout contract](docs/flagsmith-setup.md#integrate-your-own-checkout) · [CI and deployment](docs/flagsmith-setup.md#run-in-ci-or-deploy)
+The current implementation ships with a checkout policy for Enterprise and Pro. To use it with a compatible checkout, supply a dry-run validator that exercises your application's normal checkout rules and a reconciled cohort data source. CI can read the same gate with `npm run rollout:check`.
+
+The same release question applies to a signup redesign: can both a first-time visitor and an invited teammate finish registration after the flag changes? Supporting that workflow would require signup-specific test accounts, a validator and a policy defining what counts as recovery. [Checkout contract](docs/flagsmith-setup.md#integrate-your-own-checkout) · [CI and deployment](docs/flagsmith-setup.md#run-in-ci-or-deploy)
