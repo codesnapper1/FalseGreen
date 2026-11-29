@@ -1,0 +1,46 @@
+{
+  "name": "falsegreen",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Flagsmith rollout review with cohort checks, operator approval and verified checkout readbacks",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters --allowUnreachableCode false",
+    "typecheck": "tsc --noEmit",
+    "flagsmith:setup": "tsx scripts/setup-flagsmith.ts",
+    "traffic:replay": "tsx scripts/replay-traffic.ts",
+    "trial:time": "tsx scripts/time-trial.ts",
+    "test": "tsx scripts/verify-stats.ts && tsx --test scripts/workbench.test.ts",
+    "flagsmith:check": "curl -sf http://localhost:3000/api/status",
+    "rollout:check": "tsx scripts/check-rollout.ts"
+  },
+  "dependencies": {
+    "@flagsmith/flagsmith": "^12.4.0",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.468.0",
+    "motion": "^14.14.0",
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^2.6.0",
+    "zustand": "^5.0.3",
+    "typescript": "^5.7.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

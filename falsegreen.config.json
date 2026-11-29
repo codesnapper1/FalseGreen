@@ -1,0 +1,9 @@
+{
+  "scanRoot": "src",
+  "flags": {
+    "checkout_flow_v2": { "aliases": ["checkoutVariant", "variant"] },
+    "legacy_vat_invoicing": { "aliases": ["requiresLegacyVat"] }
+  },
+  "sdkMethods": ["isFeatureEnabled", "hasFeature", "getFeatureValue", "getValue", "isEnabled"],
+  "flushMethods": ["flushEvents", "flush", "flushAnalytics"]
+}
