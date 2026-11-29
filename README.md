@@ -49,6 +49,7 @@ Express checkout looked promising in the aggregate. It was also dropping the VAT
 | Criterion | Where to verify it |
 |---|---|
 | **Use of Flagsmith** | The [integration](src/lib/flagsmith/integration.ts) implements the CLI write, Management API reads, experiment results, and identity evaluation. |
+| **AI agent integration** | A coding agent uses [read-only MCP tools](#read-only-mcp-for-coding-agents) to inspect checkout evidence, explain the rollout hold, and read the verification receipt. A human approves flag changes, and FalseGreen's deterministic gate decides whether the rollout can proceed. [MCP server](scripts/mcp.ts) |
 | **Impact and developer time** | See the Enterprise 422→200 and Pro 200→200 results. The [benchmark](docs/timing-trial.md) records both timed pairs and the flag publication split. |
 | **Creativity** | A verified containment change can coexist with a blocked rollout. The [verification screen](docs/verification-checklist.jpg) and [gate rules](src/lib/auditBuilder.ts) show the two outcomes. |
 | **Human approval** | The [approval handler](src/lib/approveChangeRoute.ts) checks the operator token in connected mode before applying the current proposal. |
