@@ -16,7 +16,8 @@
     "eval:gate": "tsx scripts/eval-gate.ts",
     "test": "tsx scripts/verify-stats.ts && tsx --test scripts/workbench.test.ts",
     "flagsmith:check": "curl -sf http://localhost:3000/api/status",
-    "rollout:check": "tsx scripts/check-rollout.ts"
+    "rollout:check": "tsx scripts/check-rollout.ts",
+    "verify": "npm run lint && npm test && npm run eval:gate && npm run build"
   },
   "dependencies": {
     "@flagsmith/flagsmith": "^12.4.0",
@@ -44,5 +45,10 @@
   },
   "engines": {
     "node": ">=22.13.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codesnapper1/FalseGreen.git"
   }
 }
